@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Властивості насиченої й ненасиченої пари. Вологість повітря</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --accent: #e74c3c;
+            --accent2: #27ae60;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --gradient1: linear-gradient(135deg, #1a5276 0%, #2980b9 50%, #1abc9c 100%);
+            --gradient2: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .hero {
+            background: var(--gradient1);
+            color: white;
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .hero-author {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            font-style: italic;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Steam animation in hero */
+        .steam-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            overflow: hidden;
+        }
+
+        .steam {
+            position: absolute;
+            bottom: -20px;
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: steamRise 4s ease-in-out infinite;
+        }
+
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            100% { transform: translateY(-120px) scale(2.5); opacity: 0; }
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-light);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3);
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .card h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-light);
+            font-size: 1.2rem;
+            margin: 20px 0 10px;
+        }
+
+        .card p {
+            margin-bottom: 12px;
+            color: var(--text-light);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eaf2f8, #d4efdf);
+            border-left: 5px solid var(--primary-light);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-box.warning {
+            background: linear-gradient(135deg, #fef9e7, #fdebd0);
+            border-left-color: #f39c12;
+        }
+
+        .highlight-box.medical {
+            background: linear-gradient(135deg, #fdedec, #f9ebea);
+            border-left-color: var(--accent);
+        }
+
+        .formula {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px 30px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formula::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .formula small {
+            display: block;
+            font-size: 0.75rem;
+            color: #95a5a6;
+            margin-top: 8px;
+        }
+
+        /* Interactive diagram */
+        .diagram-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        @media (max-width: 768px) {
+            .diagram-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .diagram-box {
+            background: linear-gradient(180deg, #eaf2f8 0%, #d6eaf8 100%);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #aed6f1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diagram-box h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .molecules {
+            height: 150px;
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .molecule {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .molecule.liquid {
+            background: #2980b9;
+            bottom: 10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Calculator */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .calc-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .calc-input-group label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .calc-input-group input, .calc-input-group select {
+            padding: 12px 16px;
+            border: 2px solid #d5dbdb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .calc-input-group input:focus, .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(41,128,185,0.1);
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--gradient1);
+            color: white;
+            box-shadow: 0 4px 15px rgba(26,82,118,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26,82,118,0.4);
+        }
+
+        .btn-success {
+            background: var(--accent2);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #d5f5e3, #abebc6);
+            border: 2px solid var(--accent2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e8449;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Psychrometer visualization */
+        .psychrometer {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .thermometer {
+            text-align: center;
+        }
+
+        .thermo-body {
+            width: 30px;
+            height: 200px;
+            background: #ecf0f1;
+            border-radius: 15px 15px 0 0;
+            margin: 0 auto;
+            position: relative;
+            border: 2px solid #bdc3c7;
+            overflow: hidden;
+        }
+
+        .thermo-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #e74c3c, #c0392b);
+            transition: height 1s ease;
+            border-radius: 0 0 13px 13px;
+        }
+
+        .thermo-bulb {
+            width: 45px;
+            height: 45px;
+            background: #e74c3c;
+            border-radius: 50%;
+            margin: -5px auto 0;
+            border: 2px solid #c0392b;
+        }
+
+        .thermo-bulb.wet {
+            background: #3498db;
+            border-color: #2980b9;
+        }
+
+        .thermo-label {
+            margin-top: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .thermo-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        /* Tasks */
+        .task-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid var(--primary-light);
+        }
+
+        .task-card.hard {
+            border-left-color: var(--accent);
+        }
+
+        .task-card.medium {
+            border-left-color: #f39c12;
+        }
+
+        .task-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .task-difficulty {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .diff-easy { background: #d5f5e3; color: #1e8449; }
+        .diff-medium { background: #fdebd0; color: #d68910; }
+        .diff-hard { background: #fadbd8; color: #c0392b; }
+
+        .solution {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 15px;
+            border: 1px solid #e9ecef;
+        }
+
+        .solution.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .solution h4 {
+            color: var(--accent2);
+            margin-bottom: 10px;
+        }
+
+        .solution-step {
+            padding: 8px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+
+        .solution-step:last-child {
+            border-bottom: none;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .quiz-question h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 14px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: #eaf2f8;
+        }
+
+        .quiz-option.correct {
+            border-color: var(--accent2);
+            background: #d5f5e3;
+            color: #1e8449;
+            font-weight: 600;
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--accent);
+            background: #fadbd8;
+            color: #c0392b;
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+        }
+
+        .quiz-score {
+            text-align: center;
+            padding: 30px;
+            background: var(--gradient1);
+            color: white;
+            border-radius: 16px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .quiz-score.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-score h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 18px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .data-table td {
+            padding: 12px 18px;
+            text-align: center;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .data-table tr:hover {
+            background: #eaf2f8;
+        }
+
+        /* Slider */
+        .slider-container {
+            margin: 25px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .slider-container input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #d5dbdb;
+            outline: none;
+            -webkit-appearance: none;
+            margin: 15px 0;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(41,128,185,0.4);
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Progress bar */
+        .progress-container {
+            background: #ecf0f1;
+            border-radius: 10px;
+            height: 12px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient1);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            margin-bottom: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-header {
+            padding: 18px 25px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #eaf2f8;
+        }
+
+        .accordion-header .arrow {
+            transition: transform 0.3s;
+        }
+
+        .accordion-header.open .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: white;
+            padding: 0 25px;
+        }
+
+        .accordion-body.open {
+            max-height: 1000px;
+            padding: 0 25px 20px;
+        }
+
+        /* Medical context */
+        .medical-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .medical-card {
+            background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .medical-card h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .bounce-in {
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+            }
+            .hero {
+                padding: 40px 15px 60px;
+            }
+            .psychrometer {
+                gap: 30px;
+            }
+            .formula {
+                font-size: 1rem;
+                padding: 15px 20px;
+            }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary-light);
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            width: 220px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Comparison table */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .compare-col {
+            padding: 25px;
+        }
+
+        .compare-col:first-child {
+            background: linear-gradient(135deg, #eaf2f8, #d6eaf8);
+        }
+
+        .compare-col:last-child {
+            background: linear-gradient(135deg, #fef9e7, #fdebd0);
+        }
+
+        .compare-col h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .compare-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .compare-col li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        .compare-col li::before {
+            content: '▸ ';
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        /* Interactive experiment */
+        .experiment-area {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            margin: 20px 0;
+            position: relative;
+            min-height: 300px;
+        }
+
+        .beaker {
+            width: 120px;
+            height: 160px;
+            border: 3px solid rgba(255,255,255,0.6);
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, rgba(52,152,219,0.6), rgba(41,128,185,0.8));
+            transition: height 1s ease;
+        }
+
+        .evap-particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            animation: evaporate 2s ease-out infinite;
+        }
+
+        @keyframes evaporate {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .temp-display {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f39c12;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Tabs within sections */
+        .mini-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mini-tab {
+            padding: 8px 16px;
+            border: none;
+            background: #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .mini-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mini-content {
+            display: none;
+        }
+
+        .mini-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Print styles */
+        @media print {
+            .nav-bar, .btn, .quiz-option { display: none; }
+            .section { display: block !important; }
+            .card { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">📚 Фізика • 1 курс • Медичний коледж</div>
+        <h1>Властивості насиченої й ненасиченої пари.<br>Вологість повітря</h1>
+        <p class="hero-subtitle">Інтерактивний навчальний модуль з розв'язуванням задач</p>
+        <div class="hero-author">
+            👨‍🏫 Підготував викладач фізики і астрономії<br>
+            <strong>Анікушин Роман Сергійович</strong>
+        </div>
+    </div>
+    <div class="steam-container">
+        <div class="steam" style="left:10%; animation-delay:0s;"></div>
+        <div class="steam" style="left:25%; animation-delay:0.5s;"></div>
+        <div class="steam" style="left:40%; animation-delay:1s;"></div>
+        <div class="steam" style="left:55%; animation-delay:1.5s;"></div>
+        <div class="steam" style="left:70%; animation-delay:2s;"></div>
+        <div class="steam" style="left:85%; animation-delay:2.5s;"></div>
+        <div class="steam" style="left:15%; animation-delay:3s;"></div>
+        <div class="steam" style="left:60%; animation-delay:3.5s;"></div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="nav-bar">
+    <div class="nav-inner">
+        <button class="nav-btn active" onclick="showSection('theory')">📖 Теорія</button>
+        <button class="nav-btn" onclick="showSection('properties')">⚗️ Властивості пари</button>
+        <button class="nav-btn" onclick="showSection('humidity')">💧 Вологість</button>
+        <button class="nav-btn" onclick="showSection('psychrometer')">🌡️ Психрометр</button>
+        <button class="nav-btn" onclick="showSection('calculator')">🧮 Калькулятор</button>
+        <button class="nav-btn" onclick="showSection('medical')">🏥 Медицина</button>
+        <button class="nav-btn" onclick="showSection('tasks')">📝 Задачі</button>
+        <button class="nav-btn" onclick="showSection('quiz')">✅ Тест</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- SECTION 1: Theory -->
+    <div id="theory" class="section active">
+        <div class="card">
+            <h2>📖 Випаровування та конденсація</h2>
+            <p><strong>Випаровування</strong> — це процес переходу речовини з рідкого стану в газоподібний (пару), що відбувається з вільної поверхні рідини при будь-якій температурі.</p>
+            
+            <div class="highlight-box">
+                <strong>💡 Механізм випаровування:</strong> Молекули рідини рухаються з різними швидкостями. Найшвидші молекули, що знаходяться біля поверхні, долають притягання сусідніх молекул і вилітають у простір над рідиною, утворюючи пару.
+            </div>
+
+            <p><strong>Конденсація</strong> — це зворотний процес переходу речовини з газоподібного стану в рідкий.</p>
+
+            <div class="experiment-area" id="evapExperiment">
+                <h3 style="text-align:center; margin-bottom:15px;">🔬 Інтерактивна модель випаровування</h3>
+                <div class="temp-display" id="tempDisplay">T = 25°C</div>
+                <div class="slider-container" style="background: rgba(255,255,255,0.1);">
+                    <label style="color: white;">Змініть температуру:</label>
+                    <input type="range" id="tempSlider" min="0" max="100" value="25" oninput="updateExperiment()">
+                    <div style="display:flex; justify-content:space-between; color:#95a5a6; font-size:0.8rem;">
+                        <span>0°C</span><span>50°C</span><span>100°C</span>
+                    </div>
+                </div>
+                <div class="beaker">
+                    <div class="water-level" id="waterLevel" style="height: 70%;"></div>
+                    <div id="particles"></div>
+                </div>
+                <p style="text-align:center; color:#bdc3c7; font-size:0.85rem; margin-top:10px;">
+                    ⬆️ Білі частинки — молекули, що випаровуються. Швидкість випаровування зростає з температурою.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔄 Насичена та ненасичена пара</h2>
+            
+            <div class="compare-grid">
+                <div class="compare-col">
+                    <h4>💨 Ненасичена пара</h4>
+                    <ul>
+                        <li>Кількість молекул, що вилітають з рідини, більша за кількість молекул, що повертаються</li>
+                        <li>Динамічна рівновага НЕ встановлена</li>
+                        <li>Тиск пари менший за тиск насиченої пари при цій температурі</li>
+                        <li>Підпорядковується газовим законам (закон Бойля-Маріотта)</li>
+                        <li>При стисканні може перетворитися на насичену</li>
+                    </ul>
+                </div>
+                <div class="compare-col">
+                    <h4>☁️ Насичена пара</h4>
+                    <ul>
+                        <li>Кількість молекул, що вилітають = кількості молекул, що повертаються</li>
+                        <li>Встановлена <strong>динамічна рівновага</strong></li>
+                        <li>Тиск максимальний для даної температури</li>
+                        <li>НЕ підпорядковується закону Бойля-Маріотта</li>
+                        <li>При зменшенні об'єму частина пари конденсується</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <strong>⚖️ Динамічна рівновага</strong> — стан, при якому швидкість випаровування дорівнює швидкості конденсації. Кількість молекул у парі залишається сталою, хоча окремі молекули постійно переходять між фазами.
+            </div>
+
+            <div class="diagram-container">
+                <div class="diagram-box">
+                    <h4>Ненасичена пара</h4>
+                    <div class="molecules" id="unsatMolecules"></div>
+                    <p style="font-size:0.85rem; color:#5d6d7e;">Молекул мало, рівновага не встановлена</p>
+                </div>
+                <div class="diagram-box">
+                    <h4>Насичена пара</h4>
+                    <div class="molecules" id="satMolecules"></div>
+                    <p style="font-size:0.85rem; color:#5d6d7e;">Молекул багато, динамічна рівновага</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Кипіння рідини</h2>
+            <p><strong>Кипіння</strong> — інтенсивне випаровування, що відбувається по всьому об'єму рідини при температурі, коли тиск насиченої пари дорівнюється зовнішньому тиску.</p>
+            
+            <div class="highlight-box warning">
+                <strong>⚠️ Важливо!</strong> Температура кипіння залежить від зовнішнього тиску:
+                <ul style="margin-top:10px; padding-left:20px;">
+                    <li>При збільшенні тиску — температура кипіння зростає</li>
+                    <li>При зменшенні тиску — температура кипіння знижується</li>
+                    <li>У горах (низький тиск) вода кипить при t &lt; 100°C</li>
+                    <li>В автоклаві (високий тиск) вода кипить при t &gt; 100°C</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Properties -->
+    <div id="properties" class="section">
+        <div class="card">
+            <h2>⚗️ Властивості насиченої пари</h2>
+            
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1️⃣ Тиск насиченої пари залежить від температури</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>При збільшенні температури тиск насиченої пари <strong>зростає</strong>, причому швидше, ніж за лінійним законом. Це пояснюється збільшенням концентрації молекул у парі та їхньої середньої кінетичної енергії.</p>
+                    <div class="formula">
+                        p<sub>н.п.</sub> = f(T)
+                        <small>Тиск насиченої пари — функція температури</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2️⃣ Тиск насиченої пари НЕ залежить від об'єму</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>При зменшенні об'єму частина пари конденсується, а при збільшенні — частина рідини випаровується. Тиск залишається незмінним (при сталій температурі).</p>
+                    <div class="highlight-box">
+                        <strong>На відміну від ідеального газу:</strong> Для насиченої пари закон Бойля-Маріотта (pV = const) <strong>не виконується!</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3️⃣ Густина насиченої пари залежить від температури</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>При підвищенні температури густина насиченої пари зростає, оскільки більше молекул переходить у газоподібний стан.</p>
+                    <div class="formula">
+                        ρ<sub>н.п.</sub> = f(T)
+                        <small>Густина насиченої пари зростає з температурою</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>4️⃣ Насичена пара не підпорядковується газовим законам</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Рівняння стану ідеального газу (pV = νRT) для насиченої пари <strong>не застосовується</strong>, оскільки кількість молекул у парі змінюється при зміні об'єму або температури.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>5️⃣ Властивості ненасиченої пари</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="accordion-body">
+                    <p>Ненасичена пара поводиться приблизно як ідеальний газ:</p>
+                    <ul style="padding-left:20px; margin-top:10px;">
+                        <li>Підпорядковується закону Бойля-Маріотта</li>
+                        <li>Тиск пропорційний температурі (при сталому об'ємі)</li>
+                        <li>При стисканні може стати насиченою</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📈 Тиск насиченої пари води</h2>
+            <p>Таблиця тиску та густини насиченої пари води при різних температурах:</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>t, °C</th>
+                        <th>p, кПа</th>
+                        <th>ρ, г/м³</th>
+                        <th>p, мм рт. ст.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>0,61</td><td>4,8</td><td>4,6</td></tr>
+                    <tr><td>10</td><td>1,23</td><td>9,4</td><td>9,2</td></tr>
+                    <tr><td>15</td><td>1,71</td><td>12,8</td><td>12,8</td></tr>
+                    <tr><td>20</td><td>2,33</td><td>17,3</td><td>17,5</td></tr>
+                    <tr><td>25</td><td>3,17</td><td>23,0</td><td>23,8</td></tr>
+                    <tr><td>30</td><td>4,24</td><td>30,3</td><td>31,8</td></tr>
+                    <tr><td>40</td><td>7,38</td><td>51,1</td><td>55,3</td></tr>
+                    <tr><td>50</td><td>12,3</td><td>83,0</td><td>92,5</td></tr>
+                    <tr><td>60</td><td>19,9</td><td>130</td><td>149,4</td></tr>
+                    <tr><td>80</td><td>47,3</td><td>293</td><td>355,1</td></tr>
+                    <tr><td>100</td><td>101,3</td><td>597</td><td>760</td></tr>
+                </tbody>
+            </table>
+            <div class="highlight-box">
+                <strong>📌 Запам'ятайте:</strong> При 100°C тиск насиченої пари води дорівнює атмосферному тиску (101,3 кПа = 760 мм рт. ст.), тому вода кипить при 100°C за нормального атмосферного тиску.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: Humidity -->
+    <div id="humidity" class="section">
+        <div class="card">
+            <h2>💧 Вологість повітря</h2>
+            <p>Повітря в атмосфері завжди містить водяну пару. Вміст водяної пари в повітрі характеризується вологістю.</p>
+
+            <h3>Абсолютна вологість (ρ)</h3>
+            <p><strong>Абсолютна вологість</strong> — це маса водяної пари, що міститься в 1 м³ повітря (тобто густина водяної пари в повітрі).</p>
+            <div class="formula">
+                ρ = m<sub>пари</sub> / V
+                <small>Одиниця вимірювання: г/м³ або кг/м³</small>
+            </div>
+
+            <h3>Відносна вологість (φ)</h3>
+            <p><strong>Відносна вологість</strong> — це відношення абсолютної вологості повітря до густини насиченої пари при цій самій температурі, виражене у відсотках.</p>
+            <div class="formula">
+                φ = (ρ / ρ<sub>н.п.</sub>) × 100%
+                <small>ρ — абсолютна вологість; ρ<sub>н.п.</sub> — густина насиченої пари при даній t°</small>
+            </div>
+
+            <div class="highlight-box">
+                <strong>Альтернативна формула через тиск:</strong>
+                <div class="formula" style="margin-top:10px;">
+                    φ = (p / p<sub>н.п.</sub>) × 100%
+                    <small>p — парціальний тиск пари; p<sub>н.п.</sub> — тиск насиченої пари при даній t°</small>
+                </div>
+            </div>
+
+            <h3>Точка роси</h3>
+            <p><strong>Точка роси</strong> — температура, до якої потрібно охолодити повітря (при сталому тиску), щоб водяна пара стала насиченою і почала конденсуватися (випадала роса).</p>
+            
+            <div class="highlight-box warning">
+                <strong>🌫️ Приклади конденсації:</strong>
+                <ul style="margin-top:10px; padding-left:20px;">
+                    <li>Роса на траві вранці</li>
+                    <li>Запотівання окулярів при вході в тепле приміщення</li>
+                    <li>Конденсат на холодній пляшці</li>
+                    <li>Утворення хмар</li>
+                    <li>Запотівання вікон взимку</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎚️ Інтерактивна модель вологості</h2>
+            <p>Змініть параметри та спостерігайте, як змінюється відносна вологість:</p>
+            
+            <div class="slider-container">
+                <label><strong>Абсолютна вологість (ρ):</strong></label>
+                <input type="range" id="absHumidity" min="1" max="60" value="15" oninput="updateHumidity()">
+                <div class="slider-value" id="absHumValue">15 г/м³</div>
+            </div>
+
+            <div class="slider-container">
+                <label><strong>Температура повітря:</strong></label>
+                <input type="range" id="airTemp" min="0" max="40" value="20" oninput="updateHumidity()">
+                <div class="slider-value" id="airTempValue">20°C</div>
+            </div>
+
+            <div class="result-box show" id="humidityResult">
+                <div id="humidityCalc"></div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-fill" id="humidityBar" style="width: 50%;"></div>
+            </div>
+            <p style="text-align:center; font-size:0.85rem; color:#7f8c8d;">Відносна вологість: <span id="humidityPercent">50%</span></p>
+        </div>
+    </div>
+
+    <!-- SECTION 4: Psychrometer -->
+    <div id="psychrometer" class="section">
+        <div class="card">
+            <h2>🌡️ Психрометр — прилад для вимірювання вологості</h2>
+            <p><strong>Психрометр</strong> складається з двох термометрів:</p>
+            <ul style="padding-left:20px; margin:10px 0;">
+                <li><strong>Сухий термометр</strong> — показує температуру повітря</li>
+                <li><strong>Вологий термометр</strong> — обгорнутий вологою тканиною, показує нижчу температуру через випаровування води</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Принцип дії:</strong> Чим нижча відносна вологість повітря, тим інтенсивніше випаровування з вологої тканини, тим більша різниця показів термометрів. За різницею температур визначають вологість за психрометричною таблицею.
+            </div>
+
+            <div class="psychrometer">
+                <div class="thermometer">
+                    <div class="thermo-body">
+                        <div class="thermo-fill" id="dryThermo" style="height: 65%;"></div>
+                    </div>
+                    <div class="thermo-bulb"></div>
+                    <div class="thermo-label">Сухий</div>
+                    <div class="thermo-value" id="dryValue">24°C</div>
+                </div>
+                <div class="thermometer">
+                    <div class="thermo-body">
+                        <div class="thermo-fill" id="wetThermo" style="height: 50%; background: linear-gradient(180deg, #3498db, #2980b9);"></div>
+                    </div>
+                    <div class="thermo-bulb wet"></div>
+                    <div class="thermo-label">Вологий</div>
+                    <div class="thermo-value" id="wetValue" style="color:#2980b9;">18°C</div>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <label><strong>Показ сухого термометра:</strong></label>
+                <input type="range" id="dryTemp" min="10" max="40" value="24" oninput="updatePsychrometer()">
+                <div class="slider-value" id="dryTempVal">24°C</div>
+            </div>
+
+            <div class="slider-container">
+                <label><strong>Показ вологого термометра:</strong></label>
+                <input type="range" id="wetTemp" min="5" max="40" value="18" oninput="updatePsychrometer()">
+                <div class="slider-value" id="wetTempVal">18°C</div>
+            </div>
+
+            <div class="result-box show" id="psychResult">
+                <div id="psychCalc"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 Психрометрична таблиця (спрощена)</h2>
+            <p>Відносна вологість (%) за різницею показів термометрів:</p>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>t сух. \ Δt</th>
+                        <th>1°C</th>
+                        <th>2°C</th>
+                        <th>3°C</th>
+                        <th>4°C</th>
+                        <th>5°C</th>
+                        <th>6°C</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>16°C</strong></td><td>90</td><td>81</td><td>71</td><td>62</td><td>54</td><td>46</td></tr>
+                    <tr><td><strong>18°C</strong></td><td>91</td><td>82</td><td>73</td><td>64</td><td>56</td><td>48</td></tr>
+                    <tr><td><strong>20°C</strong></td><td>91</td><td>83</td><td>74</td><td>66</td><td>58</td><td>50</td></tr>
+                    <tr><td><strong>22°C</strong></td><td>92</td><td>83</td><td>76</td><td>68</td><td>60</td><td>52</td></tr>
+                    <tr><td><strong>24°C</strong></td><td>92</td><td>84</td><td>77</td><td>69</td><td>61</td><td>54</td></tr>
+                    <tr><td><strong>26°C</strong></td><td>92</td><td>85</td><td>78</td><td>70</td><td>63</td><td>55</td></tr>
+                    <tr><td><strong>28°C</strong></td><td>93</td><td>85</td><td>78</td><td>71</td><td>64</td><td>57</td></tr>
+                    <tr><td><strong>30°C</strong></td><td>93</td><td>86</td><td>79</td><td>72</td><td>65</td><td>58</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SECTION 5: Calculator -->
+    <div id="calculator" class="section">
+        <div class="card">
+            <h2>🧮 Калькулятор вологості повітря</h2>
+            
+            <div class="mini-tabs">
+                <button class="mini-tab active" onclick="showCalcTab('calc1')">За густиною</button>
+                <button class="mini-tab" onclick="showCalcTab('calc2')">За тиском</button>
+                <button class="mini-tab" onclick="showCalcTab('calc3')">Точка роси</button>
+            </div>
+
+            <!-- Calculator 1: By density -->
+            <div id="calc1" class="mini-content active">
+                <h3>Розрахунок за абсолютною вологістю</h3>
+                <div class="calc-grid">
+                    <div class="calc-input-group">
+                        <label>Абсолютна вологість ρ (г/м³):</label>
+                        <input type="number" id="calcRho" value="12" min="0" max="600" step="0.1">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Температура повітря t (°C):</label>
+                        <input type="number" id="calcTemp1" value="20" min="-10" max="50" step="1">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calcByDensity()" style="margin-top:15px;">Обчислити φ</button>
+                <div class="result-box" id="calcResult1"></div>
+            </div>
+
+            <!-- Calculator 2: By pressure -->
+            <div id="calc2" class="mini-content">
+                <h3>Розрахунок за парціальним тиском</h3>
+                <div class="calc-grid">
+                    <div class="calc-input-group">
+                        <label>Парціальний тиск пари p (кПа):</label>
+                        <input type="number" id="calcP" value="1.5" min="0" max="101" step="0.01">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Температура повітря t (°C):</label>
+                        <input type="number" id="calcTemp2" value="20" min="-10" max="50" step="1">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calcByPressure()" style="margin-top:15px;">Обчислити φ</button>
+                <div class="result-box" id="calcResult2"></div>
+            </div>
+
+            <!-- Calculator 3: Dew point -->
+            <div id="calc3" class="mini-content">
+                <h3>Визначення точки роси</h3>
+                <div class="calc-grid">
+                    <div class="calc-input-group">
+                        <label>Температура повітря t (°C):</label>
+                        <input type="number" id="calcTemp3" value="25" min="-10" max="50" step="1">
+                    </div>
+                    <div class="calc-input-group">
+                        <label>Відносна вологість φ (%):</label>
+                        <input type="number" id="calcPhi" value="60" min="1" max="100" step="1">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="calcDewPoint()" style="margin-top:15px;">Обчислити точку роси</button>
+                <div class="result-box" id="calcResult3"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📐 Основні формули</h2>
+            <div class="formula">
+                φ = (ρ / ρ<sub>н.п.</sub>) × 100%
+                <small>Відносна вологість через густину</small>
+            </div>
+            <div class="formula">
+                φ = (p / p<sub>н.п.</sub>) × 100%
+                <small>Відносна вологість через тиск</small>
+            </div>
+            <div class="formula">
+                ρ = m / V
+                <small>Абсолютна вологість</small>
+            </div>
+            <div class="formula">
+                p<sub>н.п.</sub>(100°C) = 101,3 кПа = 760 мм рт. ст.
+                <small>Тиск насиченої пари при кипінні</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 6: Medical -->
+    <div id="medical" class="section">
+        <div class="card">
+            <h2>🏥 Значення вологості в медицині</h2>
+            <p>Для майбутніх медичних працівників розуміння вологості повітря є надзвичайно важливим для забезпечення комфортних та безпечних умов для пацієнтів.</p>
+
+            <div class="medical-grid">
+                <div class="medical-card">
+                    <h4>🫁 Дихальна система</h4>
+                    <p>Оптимальна вологість (40-60%) забезпечує нормальне функціонування слизових оболонок дихальних шляхів. Сухе повітря (&lt;30%) пересушує слизову, знижує місцевий імунітет, сприяє інфекціям.</p>
+                </div>
+                <div class="medical-card">
+                    <h4>🌡️ Терморегуляція</h4>
+                    <p>При високій вологості (&gt;80%) випаровування поту ускладнюється, що порушує терморегуляцію тіла. Це може призвести до перегрівання, особливо у пацієнтів з лихоманкою.</p>
+                </div>
+                <div class="medical-card">
+                    <h4>🏥 Лікарняні палати</h4>
+                    <p>У операційних та палатах інтенсивної терапії підтримують вологість 40-60%. Занадто сухе повітря сприяє поширенню аерозольних інфекцій, занадто вологе — розмноженню бактерій та грибків.</p>
+                </div>
+                <div class="medical-card">
+                    <h4>💊 Зберігання ліків</h4>
+                    <p>Багато лікарських засобів чутливі до вологості. Порушення умов зберігання може змінити їхні властивості. Гігроскопічні речовини поглинають вологу з повітря.</p>
+                </div>
+                <div class="medical-card">
+                    <h4>👶 Неонатологія</h4>
+                    <p>Для недоношених немовлят у кювезах підтримують вологість 60-80%, оскільки їхня шкіра дуже тонка і швидко втрачає вологу через випаровування.</p>
+                </div>
+                <div class="medical-card">
+                    <h4>🔬 Лабораторна діагностика</h4>
+                    <p>Вологість впливає на результати лабораторних досліджень, зберігання біоматеріалів, роботу точного обладнання (мікроскопи, аналізатори).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Норми вологості для медичних закладів</h2>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Приміщення</th>
+                        <th>Оптимальна φ</th>
+                        <th>Допустима φ</th>
+                        <th>Температура</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Операційна</td><td>50-55%</td><td>40-60%</td><td>20-22°C</td></tr>
+                    <tr><td>Палата хворих</td><td>45-55%</td><td>30-60%</td><td>20-22°C</td></tr>
+                    <tr><td>Реанімація</td><td>50-60%</td><td>40-65%</td><td>22-24°C</td></tr>
+                    <tr><td>Кювез (недоношені)</td><td>60-80%</td><td>50-90%</td><td>32-36°C</td></tr>
+                    <tr><td>Аптека (склад)</td><td>40-50%</td><td>30-60%</td><td>15-25°C</td></tr>
+                    <tr><td>Лабораторія</td><td>45-55%</td><td>30-60%</td><td>20-25°C</td></tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box medical">
+                <strong>⚕️ Клінічне значення:</strong> При вологості нижче 30% слизові оболонки носа та горла пересихають, вії епітелію втрачають рухливість, що знижує бар'єрну функцію. При вологості вище 70% створюються умови для розмноження пліснявих грибків та пилових кліщів — алергенів.
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 7: Tasks -->
+    <div id="tasks" class="section">
+        <div class="card">
+            <h2>📝 Розв'язування задач</h2>
+            <p>Задачі різного рівня складності з детальними розв'язками. Спробуйте розв'язати самостійно, перш ніж відкрити відповідь!</p>
+        </div>
+
+        <!-- Task 1 -->
+        <div class="task-card">
+            <span class="task-number">1</span>
+            <strong>Визначення відносної вологості</strong>
+            <span class="task-difficulty diff-easy">Легкий</span>
+            <p style="margin-top:15px;">Абсолютна вологість повітря при температурі 20°C дорівнює 12 г/м³. Густина насиченої пари при 20°C становить 17,3 г/м³. Визначте відносну вологість повітря.</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol1')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol1">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> ρ = 12 г/м³; ρ<sub>н.п.</sub> = 17,3 г/м³; t = 20°C</div>
+                <div class="solution-step"><strong>Знайти:</strong> φ — ?</div>
+                <div class="solution-step"><strong>Формула:</strong> φ = (ρ / ρ<sub>н.п.</sub>) × 100%</div>
+                <div class="solution-step"><strong>Обчислення:</strong> φ = (12 / 17,3) × 100% ≈ <strong>69,4%</strong></div>
+                <div class="solution-step"><strong>Відповідь:</strong> φ ≈ 69%</div>
+            </div>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-card">
+            <span class="task-number">2</span>
+            <strong>Знаходження абсолютної вологості</strong>
+            <span class="task-difficulty diff-easy">Легкий</span>
+            <p style="margin-top:15px;">Відносна вологість повітря при 25°C дорівнює 60%. Густина насиченої пари при 25°C — 23 г/м³. Знайдіть абсолютну вологість повітря.</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol2')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol2">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> φ = 60%; ρ<sub>н.п.</sub> = 23 г/м³; t = 25°C</div>
+                <div class="solution-step"><strong>Знайти:</strong> ρ — ?</div>
+                <div class="solution-step"><strong>Формула:</strong> φ = (ρ / ρ<sub>н.п.</sub>) × 100% → ρ = φ × ρ<sub>н.п.</sub> / 100%</div>
+                <div class="solution-step"><strong>Обчислення:</strong> ρ = 0,60 × 23 = <strong>13,8 г/м³</strong></div>
+                <div class="solution-step"><strong>Відповідь:</strong> ρ = 13,8 г/м³</div>
+            </div>
+        </div>
+
+        <!-- Task 3 -->
+        <div class="task-card medium">
+            <span class="task-number">3</span>
+            <strong>Задача з психрометром</strong>
+            <span class="task-difficulty diff-medium">Середній</span>
+            <p style="margin-top:15px;">Сухий термометр психрометра показує 24°C, вологий — 18°C. Визначте відносну вологість повітря за психрометричною таблицею.</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol3')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol3">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> t<sub>сух</sub> = 24°C; t<sub>вол</sub> = 18°C</div>
+                <div class="solution-step"><strong>Знайти:</strong> φ — ?</div>
+                <div class="solution-step"><strong>Різниця:</strong> Δt = 24 - 18 = 6°C</div>
+                <div class="solution-step"><strong>За таблицею:</strong> При t<sub>сух</sub> = 24°C та Δt = 6°C: φ ≈ <strong>54%</strong></div>
+                <div class="solution-step"><strong>Відповідь:</strong> φ ≈ 54%</div>
+            </div>
+        </div>
+
+        <!-- Task 4 -->
+        <div class="task-card medium">
+            <span class="task-number">4</span>
+            <strong>Конденсація при охолодженні</strong>
+            <span class="task-difficulty diff-medium">Середній</span>
+            <p style="margin-top:15px;">У кімнаті об'ємом 50 м³ при температурі 25°C відносна вологість становить 70%. Скільки води сконденсується, якщо температуру знизити до 15°C? Густина насиченої пари: при 25°C — 23 г/м³, при 15°C — 12,8 г/м³.</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol4')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol4">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> V = 50 м³; t₁ = 25°C; φ₁ = 70%; t₂ = 15°C; ρ<sub>н.п.</sub>(25°) = 23 г/м³; ρ<sub>н.п.</sub>(15°) = 12,8 г/м³</div>
+                <div class="solution-step"><strong>Знайти:</strong> Δm — ?</div>
+                <div class="solution-step"><strong>Крок 1:</strong> Абсолютна вологість при 25°C: ρ₁ = 0,70 × 23 = 16,1 г/м³</div>
+                <div class="solution-step"><strong>Крок 2:</strong> Маса пари при 25°C: m₁ = ρ₁ × V = 16,1 × 50 = 805 г</div>
+                <div class="solution-step"><strong>Крок 3:</strong> При 15°C максимальна маса пари: m₂ = ρ<sub>н.п.</sub>(15°) × V = 12,8 × 50 = 640 г</div>
+                <div class="solution-step"><strong>Крок 4:</strong> Оскільки m₁ > m₂, надлишок сконденсується: Δm = 805 - 640 = <strong>165 г</strong></div>
+                <div class="solution-step"><strong>Відповідь:</strong> Δm = 165 г = 0,165 кг</div>
+            </div>
+        </div>
+
+        <!-- Task 5 -->
+        <div class="task-card hard">
+            <span class="task-number">5</span>
+            <strong>Тиск насиченої пари</strong>
+            <span class="task-difficulty diff-hard">Високий</span>
+            <p style="margin-top:15px;">У закритій посудині об'ємом 2 л при температурі 20°C міститься 0,02 г водяної пари. Чи є ця пара насиченою? Тиск насиченої пари при 20°C дорівнює 2,33 кПа. (M<sub>H₂O</sub> = 18 г/моль, R = 8,31 Дж/(моль·К))</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol5')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol5">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> V = 2 л = 0,002 м³; t = 20°C; T = 293 K; m = 0,02 г = 2×10⁻⁵ кг; p<sub>н.п.</sub> = 2,33 кПа; M = 0,018 кг/моль</div>
+                <div class="solution-step"><strong>Знайти:</strong> Чи насичена пара?</div>
+                <div class="solution-step"><strong>Крок 1:</strong> Кількість речовини: ν = m/M = 2×10⁻⁵ / 0,018 = 1,11×10⁻³ моль</div>
+                <div class="solution-step"><strong>Крок 2:</strong> Тиск пари (як ідеальний газ): p = νRT/V = 1,11×10⁻³ × 8,31 × 293 / 0,002 ≈ 1353 Па ≈ 1,35 кПа</div>
+                <div class="solution-step"><strong>Крок 3:</strong> Порівняння: p = 1,35 кПа < p<sub>н.п.</sub> = 2,33 кПа</div>
+                <div class="solution-step"><strong>Висновок:</strong> Оскільки тиск пари менший за тиск насиченої пари, пара є <strong>ненасиченою</strong>.</div>
+                <div class="solution-step"><strong>Відносна вологість:</strong> φ = (1,35/2,33) × 100% ≈ 58%</div>
+            </div>
+        </div>
+
+        <!-- Task 6 -->
+        <div class="task-card hard">
+            <span class="task-number">6</span>
+            <strong>Медична задача: зволоження повітря</strong>
+            <span class="task-difficulty diff-hard">Високий</span>
+            <p style="margin-top:15px;">У палаті площею 20 м² і висотою стелі 3 м при температурі 22°C відносна вологість становить 30%. Скільки води потрібно випарувати, щоб підвищити вологість до 55%? Густина насиченої пари при 22°C — 19,4 г/м³.</p>
+            <button class="btn btn-success" onclick="toggleSolution('sol6')" style="margin-top:15px;">Показати розв'язок</button>
+            <div class="solution" id="sol6">
+                <h4>✅ Розв'язок:</h4>
+                <div class="solution-step"><strong>Дано:</strong> S = 20 м²; h = 3 м; t = 22°C; φ₁ = 30%; φ₂ = 55%; ρ<sub>н.п.</sub> = 19,4 г/м³</div>
+                <div class="solution-step"><strong>Знайти:</strong> Δm — ?</div>
+                <div class="solution-step"><strong>Крок 1:</strong> Об'єм палати: V = S × h = 20 × 3 = 60 м³</div>
+                <div class="solution-step"><strong>Крок 2:</strong> Абсолютна вологість початкова: ρ₁ = 0,30 × 19,4 = 5,82 г/м³</div>
+                <div class="solution-step"><strong>Крок 3:</strong> Абсолютна вологість кінцева: ρ₂ = 0,55 × 19,4 = 10,67 г/м³</div>
+                <div class="solution-step"><strong>Крок 4:</strong> Різниця: Δρ = 10,67 - 5,82 = 4,85 г/м³</div>
+                <div class="solution-step"><strong>Крок 5:</strong> Маса води: Δm = Δρ × V = 4,85 × 60 = <strong>291 г ≈ 0,29 кг</strong></div>
+                <div class="solution-step"><strong>Відповідь:</strong> Потрібно випарувати приблизно 290 мл води.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 8: Quiz -->
+    <div id="quiz" class="section">
+        <div class="card">
+            <h2>✅ Тест для самоперевірки</h2>
+            <p>Перевірте свої знання! Оберіть правильну відповідь.</p>
+            <div class="progress-container" style="margin-top:15px;">
+                <div class="progress-fill" id="quizProgress" style="width: 0%;"></div>
+            </div>
+            <p style="font-size:0.85rem; color:#7f8c8d;">Прогрес: <span id="quizProgressText">0/8</span></p>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="quiz-score" id="quizScore">
+            <h3 id="scoreTitle"></h3>
+            <p id="scoreText"></p>
+            <button class="btn" style="background:white; color:var(--primary); margin-top:15px;" onclick="resetQuiz()">🔄 Пройти ще раз</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p><strong>Властивості насиченої й ненасиченої пари. Вологість повітря.</strong></p>
+    <p>Інтерактивний навчальний модуль з фізики для студентів 1 курсу медичного коледжу</p>
+    <p style="margin-top:10px;">👨‍🏫 Підготував викладач фізики і астрономії <strong>Анікушин Роман Сергійович</strong></p>
+    <p style="margin-top:10px; font-size:0.8rem; opacity:0.6;">© 2026 | Фізика • Медичний коледж</p>
+</footer>
+
+<script>
+    // Navigation
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+    }
+
+    // Accordion
+    function toggleAccordion(header) {
+        const body = header.nextElementSibling;
+        header.classList.toggle('open');
+        body.classList.toggle('open');
+    }
+
+    // Experiment: Evaporation
+    function updateExperiment() {
+        const temp = document.getElementById('tempSlider').value;
+        document.getElementById('tempDisplay').textContent = `T = ${temp}°C`;
+        
+        const waterLevel = document.getElementById('waterLevel');
+        const height = 70 - (temp / 100) * 40;
+        waterLevel.style.height = height + '%';
+        
+        // Update particles
+        const container = document.getElementById('particles');
+        container.innerHTML = '';
+        const numParticles = Math.floor(temp / 10) + 2;
+        for (let i = 0; i < numParticles; i++) {
+            const p = document.createElement('div');
+            p.className = 'evap-particle';
+            p.style.left = (20 + Math.random() * 80) + 'px';
+            p.style.bottom = (height * 1.6) + 'px';
+            p.style.animationDelay = (Math.random() * 2) + 's';
+            p.style.animationDuration = (2 - temp/100) + 's';
+            container.appendChild(p);
+        }
+    }
+
+    // Molecules visualization
+    function createMolecules(containerId, count) {
+        const container = document.getElementById(containerId);
+        for (let i = 0; i < count; i++) {
+            const mol = document.createElement('div');
+            mol.className = 'molecule';
+            mol.style.left = (10 + Math.random() * 80) + '%';
+            mol.style.top = (10 + Math.random() * 70) + '%';
+            mol.style.animationDelay = (Math.random() * 3) + 's';
+            mol.style.animationDuration = (2 + Math.random() * 2) + 's';
+            container.appendChild(mol);
+        }
+    }
+    createMolecules('unsatMolecules', 8);
+    createMolecules('satMolecules', 20);
+
+    // Humidity interactive
+    function getSatDensity(t) {
+        // Approximate saturation density of water vapor
+        const data = {0:4.8, 5:6.8, 10:9.4, 15:12.8, 20:17.3, 25:23.0, 30:30.3, 35:39.6, 40:51.1};
+        const temps = Object.keys(data).map(Number).sort((a,b) => a-b);
+        if (t <= temps[0]) return data[temps[0]];
+        if (t >= temps[temps.length-1]) return data[temps[temps.length-1]];
+        for (let i = 0; i < temps.length - 1; i++) {
+            if (t >= temps[i] && t <= temps[i+1]) {
+                const ratio = (t - temps[i]) / (temps[i+1] - temps[i]);
+                return data[temps[i]] + ratio * (data[temps[i+1]] - data[temps[i]]);
+            }
+        }
+        return 17.3;
+    }
+
+    function updateHumidity() {
+        const rho = parseFloat(document.getElementById('absHumidity').value);
+        const temp = parseFloat(document.getElementById('airTemp').value);
+        const rhoSat = getSatDensity(temp);
+        const phi = Math.min((rho / rhoSat) * 100, 100);
+        
+        document.getElementById('absHumValue').textContent = rho + ' г/м³';
+        document.getElementById('airTempValue').textContent = temp + '°C';
+        document.getElementById('humidityPercent').textContent = phi.toFixed(1) + '%';
+        document.getElementById('humidityBar').style.width = phi + '%';
+        
+        let status = '';
+        if (phi < 30) status = '🏜️ Дуже сухо — несприятливо для слизових оболонок';
+        else if (phi < 40) status = '⚠️ Нижче норми — дискомфорт для дихальних шляхів';
+        else if (phi <= 60) status = '✅ Оптимально — комфортні умови';
+        else if (phi <= 75) status = '🌤️ Підвищена — прийнятно';
+        else status = '💦 Дуже волого — ризик конденсації, розмноження мікроорганізмів';
+        
+        document.getElementById('humidityCalc').innerHTML = `
+            <strong>ρ<sub>н.п.</sub>(${temp}°C) = ${rhoSat.toFixed(1)} г/м³</strong><br>
+            φ = (${rho} / ${rhoSat.toFixed(1)}) × 100% = <strong>${phi.toFixed(1)}%</strong><br>
+            <span style="font-size:0.9rem;">${status}</span>
+        `;
+    }
+    updateHumidity();
+
+    // Psychrometer
+    function updatePsychrometer() {
+        const dry = parseInt(document.getElementById('dryTemp').value);
+        const wet = parseInt(document.getElementById('wetTemp').value);
+        const delta = dry - wet;
+        
+        document.getElementById('dryTempVal').textContent = dry + '°C';
+        document.getElementById('wetTempVal').textContent = wet + '°C';
+        document.getElementById('dryValue').textContent = dry + '°C';
+        document.getElementById('wetValue').textContent = wet + '°C';
+        
+        document.getElementById('dryThermo').style.height = ((dry - 5) / 35 * 100) + '%';
+        document.getElementById('wetThermo').style.height = ((wet - 5) / 35 * 100) + '%';
+        
+        let phi;
+        if (delta <= 0) phi = 100;
+        else {
+            // Simplified psychrometric calculation
+            const table = {
+                1: {16:90,18:91,20:91,22:92,24:92,26:92,28:93,30:93},
+                2: {16:81,18:82,20:83,22:83,24:84,26:85,28:85,30:86},
+                3: {16:71,18:73,20:74,22:76,24:77,26:78,28:78,30:79},
+                4: {16:62,18:64,20:66,22:68,24:69,26:70,28:71,30:72},
+                5: {16:54,18:56,20:58,22:60,24:61,26:63,28:64,30:65},
+                6: {16:46,18:48,20:50,22:52,24:54,26:55,28:57,30:58}
+            };
+            
+            const roundedDry = Math.min(Math.max(Math.round(dry/2)*2, 16), 30);
+            const roundedDelta = Math.min(Math.max(delta, 1), 6);
+            
+            if (table[roundedDelta] && table[roundedDelta][roundedDry]) {
+                phi = table[roundedDelta][roundedDry];
+            } else {
+                phi = Math.max(100 - delta * 8 - (dry - 20) * 0.5, 10);
+            }
+        }
+        
+        let comment = '';
+        if (delta === 0) comment = 'Повітря насичене (φ = 100%). Випаровування не відбувається.';
+        else if (phi < 40) comment = 'Повітря сухе. Рекомендовано зволоження.';
+        else if (phi <= 60) comment = 'Оптимальна вологість для приміщень.';
+        else comment = 'Підвищена вологість.';
+        
+        document.getElementById('psychCalc').innerHTML = `
+            <strong>Різниця показів: Δt = ${dry} - ${wet} = ${delta}°C</strong><br>
+            За психрометричною таблицею: <strong>φ ≈ ${Math.round(phi)}%</strong><br>
+            <span style="font-size:0.9rem;">${comment}</span>
+        `;
+    }
+    updatePsychrometer();
+
+    // Calculator tabs
+    function showCalcTab(id) {
+        document.querySelectorAll('.mini-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.mini-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function getSatPressure(t) {
+        // Approximate saturation pressure in kPa (Magnus formula approximation)
+        return 0.611 * Math.exp((17.27 * t) / (t + 237.3));
+    }
+
+    function calcByDensity() {
+        const rho = parseFloat(document.getElementById('calcRho').value);
+        const temp = parseFloat(document.getElementById('calcTemp1').value);
+        const rhoSat = getSatDensity(temp);
+        const phi = (rho / rhoSat) * 100;
+        
+        const result = document.getElementById('calcResult1');
+        result.classList.add('show');
+        result.innerHTML = `
+            <strong>ρ<sub>н.п.</sub>(${temp}°C) = ${rhoSat.toFixed(1)} г/м³</strong><br>
+            φ = (${rho} / ${rhoSat.toFixed(1)}) × 100% = <strong>${phi.toFixed(1)}%</strong><br>
+            ${phi > 100 ? '⚠️ Пара перенасичена — відбудеться конденсація!' : phi > 60 ? '✅ Вологість у нормі' : '⚠️ Повітря сухе'}
+        `;
+    }
+
+    function calcByPressure() {
+        const p = parseFloat(document.getElementById('calcP').value);
+        const temp = parseFloat(document.getElementById('calcTemp2').value);
+        const pSat = getSatPressure(temp);
+        const phi = (p / pSat) * 100;
+        
+        const result = document.getElementById('calcResult2');
+        result.classList.add('show');
+        result.innerHTML = `
+            <strong>p<sub>н.п.</sub>(${temp}°C) = ${pSat.toFixed(2)} кПа</strong><br>
+            φ = (${p} / ${pSat.toFixed(2)}) × 100% = <strong>${phi.toFixed(1)}%</strong>
+        `;
+    }
+
+    function calcDewPoint() {
+        const temp = parseFloat(document.getElementById('calcTemp3').value);
+        const phi = parseFloat(document.getElementById('calcPhi').value) / 100;
+        
+        // Magnus formula for dew point
+        const a = 17.27, b = 237.3;
+        const alpha = (a * temp) / (b + temp) + Math.log(phi);
+        const dewPoint = (b * alpha) / (a - alpha);
+        
+        const result = document.getElementById('calcResult3');
+        result.classList.add('show');
+        result.innerHTML = `
+            <strong>Точка роси: t<sub>р</sub> ≈ ${dewPoint.toFixed(1)}°C</strong><br>
+            При охолодженні повітря до ${dewPoint.toFixed(1)}°C почнеться конденсація (випаде роса).<br>
+            <span style="font-size:0.9rem;">Різниця: ${temp}°C - ${dewPoint.toFixed(1)}°C = ${(temp - dewPoint).toFixed(1)}°C</span>
+        `;
+    }
+
+    // Tasks
+    function toggleSolution(id) {
+        const sol = document.getElementById(id);
+        sol.classList.toggle('show');
+    }
+
+    // Quiz
+    const quizData = [
+        {
+            q: "Що таке насичена пара?",
+            options: [
+                "Пара, що має максимальну температуру",
+                "Пара, що перебуває в динамічній рівновазі з рідиною",
+                "Пара, що має максимальний об'єм",
+                "Пара без домішок"
+            ],
+            correct: 1
+        },
+        {
+            q: "Як змінюється тиск насиченої пари при зменшенні об'єму (T = const)?",
+            options: [
+                "Збільшується",
+                "Зменшується",
+                "Не змінюється",
+                "Спочатку збільшується, потім зменшується"
+            ],
+            correct: 2
+        },
+        {
+            q: "Формула відносної вологості:",
+            options: [
+                "φ = ρ × ρ₀ × 100%",
+                "φ = (ρ₀ / ρ) × 100%",
+                "φ = (ρ / ρ₀) × 100%",
+                "φ = ρ + ρ₀"
+            ],
+            correct: 2
+        },
+        {
+            q: "Точка роси — це температура, при якій:",
+            options: [
+                "Вода кипить",
+                "Пара стає насиченою і починається конденсація",
+                "Лід тане",
+                "Повітря стає абсолютно сухим"
+            ],
+            correct: 1
+        },
+        {
+            q: "Який прилад використовується для вимірювання вологості повітря?",
+            options: [
+                "Барометр",
+                "Термометр",
+                "Психрометр",
+                "Манометр"
+            ],
+            correct: 2
+        },
+        {
+            q: "Чому вологий термометр психрометра показує нижчу температуру?",
+            options: [
+                "Він несправний",
+                "Через поглинання тепла при випаровуванні води з тканини",
+                "Через вищу теплопровідність води",
+                "Через конденсацію на термометрі"
+            ],
+            correct: 1
+        },
+        {
+            q: "Оптимальна відносна вологість для лікарняних палат:",
+            options: [
+                "10-20%",
+                "40-60%",
+                "80-100%",
+                "0-10%"
+            ],
+            correct: 1
+        },
+        {
+            q: "При якій температурі тиск насиченої пари води дорівнює 101,3 кПа?",
+            options: [
+                "50°C",
+                "75°C",
+                "100°C",
+                "120°C"
+            ],
+            correct: 2
+        }
+    ];
+
+    let quizAnswered = 0;
+    let quizCorrect = 0;
+
+    function initQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = '';
+        quizAnswered = 0;
+        quizCorrect = 0;
+        document.getElementById('quizScore').classList.remove('show');
+        document.getElementById('quizProgress').style.width = '0%';
+        document.getElementById('quizProgressText').textContent = '0/' + quizData.length;
+        
+        quizData.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'quiz-question';
+            div.id = 'question' + idx;
+            div.innerHTML = `
+                <h4>${idx + 1}. ${item.q}</h4>
+                <div class="quiz-options">
+                    ${item.options.map((opt, i) => `
+                        <div class="quiz-option" onclick="checkAnswer(${idx}, ${i})">${opt}</div>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function checkAnswer(qIdx, optIdx) {
+        const question = document.getElementById('question' + qIdx);
+        const options = question.querySelectorAll('.quiz-option');
+        
+        if (options[0].classList.contains('disabled')) return;
+        
+        options.forEach((opt, i) => {
+            opt.classList.add('disabled');
+            if (i === quizData[qIdx].correct) {
+                opt.classList.add('correct');
+            }
+            if (i === optIdx && i !== quizData[qIdx].correct) {
+                opt.classList.add('incorrect');
+            }
+        });
+        
+        quizAnswered++;
+        if (optIdx === quizData[qIdx].correct) quizCorrect++;
+        
+        document.getElementById('quizProgress').style.width = (quizAnswered / quizData.length * 100) + '%';
+        document.getElementById('quizProgressText').textContent = quizAnswered + '/' + quizData.length;
+        
+        if (quizAnswered === quizData.length) {
+            setTimeout(showScore, 500);
+        }
+    }
+
+    function showScore() {
+        const scoreDiv = document.getElementById('quizScore');
+        const percent = Math.round(quizCorrect / quizData.length * 100);
+        
+        let title, text;
+        if (percent >= 90) { title = '🏆 Відмінно!'; text = 'Ви чудово засвоїли матеріал!'; }
+        else if (percent >= 70) { title = '👍 Добре!'; text = 'Гарний результат, але є над чим попрацювати.'; }
+        else if (percent >= 50) { title = '📚 Задовільно'; text = 'Рекомендуємо повторити теоретичний матеріал.'; }
+        else { title = '📖 Потрібно вчити'; text = 'Перегляньте теорію та спробуйте ще раз.'; }
+        
+        document.getElementById('scoreTitle').textContent = title;
+        document.getElementById('scoreText').textContent = `Правильних відповідей: ${quizCorrect} з ${quizData.length} (${percent}%)`;
+        scoreDiv.classList.add('show');
+        scoreDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+        initQuiz();
+        window.scrollTo({ top: document.getElementById('quiz').offsetTop - 100, behavior: 'smooth' });
+    }
+
+    // Initialize
+    initQuiz();
+    updateExperiment();
+</script>
+
+</body>
+</html>
